@@ -35,7 +35,7 @@ pub struct Map {
 
 impl Map {
     fn new(mut sensors: Vec<Sensor>) -> Self {
-        sensors.sort_unstable_by(|a, b| b.radius.cmp(&a.radius));
+        sensors.sort_unstable_by_key(|s| std::cmp::Reverse(s.radius));
         Self { sensors }
     }
 

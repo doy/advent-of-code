@@ -22,7 +22,7 @@ fn find_mirror(pattern: &Grid<bool>, smudges: usize) -> Mirror {
             let b = pattern.row_vec(row - offset - 1);
             found_smudges += a
                 .into_iter()
-                .zip(b.into_iter())
+                .zip(b)
                 .filter(|(a, b)| a != b)
                 .count();
             if found_smudges > smudges {
@@ -42,7 +42,7 @@ fn find_mirror(pattern: &Grid<bool>, smudges: usize) -> Mirror {
             let b = pattern.col_vec(col - offset - 1);
             found_smudges += a
                 .into_iter()
-                .zip(b.into_iter())
+                .zip(b)
                 .filter(|(a, b)| a != b)
                 .count();
             if found_smudges > smudges {

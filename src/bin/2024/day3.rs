@@ -38,11 +38,10 @@ pub fn part2(insns: String) -> Result<i64> {
                     enabled = true;
                 }
             }
-            "don't" => {
-                if cap.get(2).is_none() && cap.get(3).is_none() {
+            "don't"
+                if cap.get(2).is_none() && cap.get(3).is_none() => {
                     enabled = false;
                 }
-            }
             _ => {}
         }
     }

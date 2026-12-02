@@ -143,7 +143,7 @@ pub fn part2(mut wires: HashMap<String, Wire>) -> Result<i64> {
     let mut swapped = vec![];
 
     let mut carry = false;
-    for (i, (x, y)) in xs.into_iter().zip(ys.into_iter()).enumerate() {
+    for (i, (x, y)) in xs.into_iter().zip(ys).enumerate() {
         let expected = x ^ y ^ carry;
         // ugh, this logic is broken and gross, and probably not correct, but
         // it got me to the answer for my puzzle, so

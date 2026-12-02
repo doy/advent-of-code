@@ -45,7 +45,7 @@ impl Map {
             let mut new_ranges = vec![];
             for range in ranges {
                 new_ranges.extend(
-                    split_range(range, map_range.src_range()).into_iter(),
+                    split_range(range, map_range.src_range()),
                 );
             }
             ranges = new_ranges;

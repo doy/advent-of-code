@@ -64,23 +64,24 @@ pub fn parse(fh: File) -> Result<Tree<String, Node>> {
                     }
                 }
             }
-            "ls" => loop {
-                let Some(lsline) = lines.peek() else { break };
-                let Some(captures) =
-                    &regex_captures!(r"^(dir|[0-9]+) (.*)$", lsline)
-                else {
-                    break;
-                };
-                let Some(data) = captures.get(1) else { break };
-                let Some(name) = captures.get(2) else { break };
+            "ls" => {
+                while let Some(lsline) = lines.peek() {
+                    let Some(captures) =
+                        &regex_captures!(r"^(dir|[0-9]+) (.*)$", lsline)
+                    else {
+                        break;
+                    };
+                    let Some(data) = captures.get(1) else { break };
+                    let Some(name) = captures.get(2) else { break };
 
-                let node = match data.as_str() {
-                    "dir" => Node::new_dir(),
-                    size => Node::new_file(size.parse().unwrap()),
-                };
-                pwd.add_child(name.as_str().to_string(), node);
-                lines.next();
-            },
+                    let node = match data.as_str() {
+                        "dir" => Node::new_dir(),
+                        size => Node::new_file(size.parse().unwrap()),
+                    };
+                    pwd.add_child(name.as_str().to_string(), node);
+                    lines.next();
+                }
+            }
             _ => unreachable!(),
         }
     }
