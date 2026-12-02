@@ -6,18 +6,18 @@ edition = "2024"
 
 [dependencies]
 advent-of-code-ocr = "0.1.1"
-ahash = "0.8.12"
-anyhow = "1.0.100"
-once_cell = "1.21.3"
+ahash = "0.8.15"
+anyhow = "1.0.105"
+once_cell = "1.21.4"
 nalgebra = "*"
 paw = "1.0.0"
 priority-queue = "2.7.0"
-rayon = "1.11.0"
-regex = { version = "1.12.2", default-features = false, features = ["std", "perf"] }
+rayon = "1.12.0"
+regex = { version = "1.13.2", default-features = false, features = ["std", "perf"] }
 structopt = { version = "0.3.26", features = ["paw", "wrap_help"] }
 
 [dev-dependencies]
-criterion = { version = "0.8.0", features = ["html_reports"] }
+criterion = { version = "0.8.2", features = ["html_reports"] }
 paste = "1.0.15"
 
 [[bench]]
