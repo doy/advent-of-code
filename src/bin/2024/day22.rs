@@ -1,37 +1,37 @@
 use advent_of_code::prelude::*;
 
-fn mix(x: u32, y: u32) -> u32 {
+fn mix(x: u64, y: u64) -> u64 {
     x ^ y
 }
 
-fn prune(x: u32) -> u32 {
+fn prune(x: u64) -> u64 {
     x % 16777216
 }
 
-fn next_secret(mut n: u32) -> u32 {
+fn next_secret(mut n: u64) -> u64 {
     n = prune(mix(n * 64, n));
     n = prune(mix(n / 32, n));
     n = prune(mix(n * 2048, n));
     n
 }
 
-pub fn parse(fh: File) -> Result<Vec<u32>> {
+pub fn parse(fh: File) -> Result<Vec<u64>> {
     Ok(parse::lines(fh).collect())
 }
 
-pub fn part1(secrets: Vec<u32>) -> Result<i64> {
+pub fn part1(secrets: Vec<u64>) -> Result<i64> {
     Ok(secrets
         .into_par_iter()
         .map(|mut n| {
             for _ in 0..2000 {
                 n = next_secret(n);
             }
-            i64::from(n)
+            i64::try_from(n).unwrap()
         })
         .sum())
 }
 
-pub fn part2(secrets: Vec<u32>) -> Result<i64> {
+pub fn part2(secrets: Vec<u64>) -> Result<i64> {
     let prices: Vec<Vec<_>> = secrets
         .into_par_iter()
         .map(|mut secret| {
@@ -50,7 +50,10 @@ pub fn part2(secrets: Vec<u32>) -> Result<i64> {
     let changes: Vec<Vec<_>> = prices
         .par_iter()
         .map(|prices| {
-            prices.windows(2).map(|pair| pair[1] - pair[0]).collect()
+            prices
+                .windows(2)
+                .map(|pair| 9 + pair[1] - pair[0])
+                .collect()
         })
         .collect();
     let price_map = changes
@@ -61,10 +64,10 @@ pub fn part2(secrets: Vec<u32>) -> Result<i64> {
             for (signal, price) in
                 changes.windows(4).zip(prices.iter().copied().skip(4)).rev()
             {
-                let key = usize::from(signal[0] + 9)
-                    + usize::from(signal[1] + 9) * 19
-                    + usize::from(signal[2] + 9) * 19 * 19
-                    + usize::from(signal[3] + 9) * 19 * 19 * 19;
+                let key = usize::from(signal[0])
+                    + usize::from(signal[1]) * 19
+                    + usize::from(signal[2]) * 19 * 19
+                    + usize::from(signal[3]) * 19 * 19 * 19;
                 buyer_price_map[key] = u16::from(price);
             }
             Box::new(buyer_price_map)
