@@ -5,10 +5,13 @@ mod helpers;
 mod day1;
 #[path = "../src/bin/2026/day2.rs"]
 mod day2;
+#[path = "../src/bin/2026/day3.rs"]
+mod day3;
 // NEXT MOD
 
 day!(2026, 1, day1);
 day!(2026, 2, day2);
+day!(2026, 3, day3);
 // NEXT DAY
 
 fn bench_2026(c: &mut criterion::Criterion) {
@@ -16,6 +19,7 @@ fn bench_2026(c: &mut criterion::Criterion) {
         b.iter(|| {
             day_combined!(2026, 1, day1);
             day_combined!(2026, 2, day2);
+            day_combined!(2026, 3, day3);
             // NEXT DAY COMBINED
         })
     });
@@ -26,5 +30,6 @@ criterion::criterion_main!(
     benches_2026,
     bench_2026day1,
     bench_2026day2,
+    bench_2026day3,
     // NEXT GROUP
 );
